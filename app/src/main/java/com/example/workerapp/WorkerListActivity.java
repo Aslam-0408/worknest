@@ -1,90 +1,89 @@
 package com.example.workerapp;
 
 import android.os.Bundle;
-import android.widget.TextView;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
+import androidx.appcompat.widget.Toolbar;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-
 import java.util.ArrayList;
+import java.util.List;
 
 public class WorkerListActivity extends AppCompatActivity {
 
-    TextView workerListText;
-    String skill; // skill to filter workers
-    DatabaseReference databaseWorkers;
+    private RecyclerView recyclerView;
+    private WorkerAdapter adapter;
+    private List<Worker> workerList;
+    private ProgressBar progressBar;
+    private LinearLayout tvNoData;
+    private String category;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_worker_list);
 
-        // Apply system bar insets
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        category = getIntent().getStringExtra("category");
+        if (category == null) category = "Workers";
 
-        workerListText = findViewById(R.id.workerListText);
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(category);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Get the skill passed from homepage
-        skill = getIntent().getStringExtra("skill");
-        if (skill == null) skill = "";
+        recyclerView = findViewById(R.id.recyclerViewWorkers);
+        progressBar = findViewById(R.id.progressBar);
+        tvNoData = findViewById(R.id.tvNoData);
 
-        // Firebase reference to "workers" node
-        databaseWorkers = FirebaseDatabase.getInstance().getReference("workers");
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        workerList = new ArrayList<>();
+        adapter = new WorkerAdapter(this, workerList);
+        recyclerView.setAdapter(adapter);
 
-        // Fetch workers
-        fetchWorkersBySkill(skill);
+        loadWorkers();
     }
 
-    private void fetchWorkersBySkill(String skill) {
-        databaseWorkers.addListenerForSingleValueEvent(new ValueEventListener() {
+    private void loadWorkers() {
+        progressBar.setVisibility(View.VISIBLE);
+        DatabaseReference workersRef = FirebaseDatabase.getInstance().getReference("workers");
+
+        workersRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
-                ArrayList<String> workerInfoList = new ArrayList<>();
+                progressBar.setVisibility(View.GONE);
+                workerList.clear();
 
-                for (DataSnapshot workerSnap : snapshot.getChildren()) {
-                    Worker worker = workerSnap.getValue(Worker.class);
+                for (DataSnapshot data : snapshot.getChildren()) {
+                    Worker worker = data.getValue(Worker.class);
                     if (worker != null && worker.getSkills() != null &&
-                            worker.getSkills().toLowerCase().contains(skill.toLowerCase())) {
-
-                        String info = "Name: " + worker.getName() + "\n"
-                                + "Mobile: " + worker.getMobile() + "\n"
-                                + "Age: " + worker.getAge() + "\n"
-                                + "Address: " + worker.getAddress() + "\n"
-                                + "Education: " + worker.getEducation() + "\n"
-                                + "Skills: " + worker.getSkills() + "\n"
-                                + "Experience: " + worker.getExperience() + "\n\n";
-
-                        workerInfoList.add(info);
+                            worker.getSkills().toLowerCase().contains(category.toLowerCase())) {
+                        workerList.add(worker);
                     }
                 }
 
-                if (workerInfoList.isEmpty()) {
-                    workerListText.setText("No workers found for skill: " + skill);
+                if (workerList.isEmpty()) {
+                    tvNoData.setVisibility(View.VISIBLE);
                 } else {
-                    StringBuilder builder = new StringBuilder();
-                    for (String s : workerInfoList) builder.append(s);
-                    workerListText.setText(builder.toString());
+                    tvNoData.setVisibility(View.GONE);
                 }
+                adapter.notifyDataSetChanged();
             }
 
             @Override
             public void onCancelled(DatabaseError error) {
-                Toast.makeText(WorkerListActivity.this, "Failed to load data", Toast.LENGTH_SHORT).show();
+                progressBar.setVisibility(View.GONE);
+                Toast.makeText(WorkerListActivity.this, "Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }

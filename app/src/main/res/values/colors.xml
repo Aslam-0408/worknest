@@ -1,5 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- 🔹 Core Brand Colors -->
+    <color name="primary">#1A237E</color> <!-- Deep Indigo -->
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#E8EAF6</color>
+    <color name="onPrimaryContainer">#1A237E</color>
+
+    <color name="secondary">#004D40</color> <!-- Deep Teal -->
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="secondaryContainer">#E0F2F1</color>
+    <color name="onSecondaryContainer">#004D40</color>
+
+    <!-- 🎨 Surfaces & Neutrals (Premium soft look) -->
+    <color name="background">#F8F9FA</color>
+    <color name="onBackground">#1C1B1F</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="onSurface">#191C1E</color>
+    <color name="surfaceVariant">#E1E2EC</color>
+    <color name="onSurfaceVariant">#44474E</color>
+    <color name="outline">#74777F</color>
+
+    <!-- ⚡ Role-Specific Gradients -->
+    <color name="worker_grad_start">#1A237E</color>
+    <color name="worker_grad_end">#3F51B5</color>
+    
+    <color name="hiring_grad_start">#004D40</color>
+    <color name="hiring_grad_end">#26A69A</color>
+
+    <!-- 💡 UI Accents -->
+    <color name="error">#B3261E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="grey">#757575</color>
+    <color name="divider">#DFE1E5</color>
 </resources>

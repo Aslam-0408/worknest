@@ -2,81 +2,136 @@ package com.example.workerapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class workersignup extends AppCompatActivity {
 
-    private EditText etName, etEmail, etPassword, etMobile, etAge, etAddress, etEducation, etSkills, etExperience;
+    private TextInputLayout tilName, tilEmail, tilPassword, tilMobile, tilAddress, tilSkills;
+    private EditText etName, etEmail, etPassword, etMobile, etAddress, etSkills;
     private Button btnCreate;
-    private DatabaseHelper dbHelper;
+    private DatabaseReference workersRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_workersignup);
 
-        // Adjust for system bars
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // Firebase reference
+        workersRef = FirebaseDatabase.getInstance().getReference("workers");
 
-        // Initialize all EditText fields
-        etName = findViewById(R.id.Name);
-        etEmail = findViewById(R.id.Email);
-        etPassword = findViewById(R.id.TextPassword);
-        etMobile = findViewById(R.id.Mobile);
-        etAge = findViewById(R.id.Age);
-        etAddress = findViewById(R.id.Address);
-        etEducation = findViewById(R.id.Education);
-        etSkills = findViewById(R.id.Skills);
-        etExperience = findViewById(R.id.WorkExperience);
+        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        btnCreate = findViewById(R.id.BtnCreateAccount);
-        dbHelper = new DatabaseHelper(this);
+        // Initialize TextInputLayouts
+        tilName     = findViewById(R.id.tilName);
+        tilEmail    = findViewById(R.id.tilEmail);
+        tilPassword = findViewById(R.id.tilPass);
+        tilMobile   = findViewById(R.id.tilMob);
+        tilAddress  = findViewById(R.id.tilAddr);
+        tilSkills   = findViewById(R.id.tilSkill);
 
-        // Signup button click
-        btnCreate.setOnClickListener(v -> {
-            String name = etName.getText().toString().trim();
-            String email = etEmail.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
-            String mobile = etMobile.getText().toString().trim();
-            String age = etAge.getText().toString().trim();
-            String address = etAddress.getText().toString().trim();
-            String education = etEducation.getText().toString().trim();
-            String skills = etSkills.getText().toString().trim();
-            String experience = etExperience.getText().toString().trim();
+        // Initialize EditTexts
+        etName      = findViewById(R.id.name);
+        etEmail     = findViewById(R.id.email);
+        etPassword  = findViewById(R.id.password);
+        etMobile    = findViewById(R.id.mobile);
+        etAddress   = findViewById(R.id.address);
+        etSkills    = findViewById(R.id.skill);
 
-            // ✅ Validate required fields
-            if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(workersignup.this, "Please fill all required fields", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        btnCreate = findViewById(R.id.workersignup);
 
-            // Insert into SQLite
-            boolean inserted = dbHelper.insertWorker(name, email, password, mobile, age, address, education, skills, experience);
-            if (inserted) {
-                Toast.makeText(workersignup.this, "Worker Registered Successfully", Toast.LENGTH_SHORT).show();
+        setupTextWatchers();
 
-                // Go to homepage
-                Intent intent = new Intent(workersignup.this, homepage.class);
-                intent.putExtra("username", name);
-                intent.putExtra("accountType", "worker");
-                startActivity(intent);
-                finish();
-            } else {
-                Toast.makeText(workersignup.this, "Registration Failed. Try again.", Toast.LENGTH_SHORT).show();
-            }
-        });
+        btnCreate.setOnClickListener(v -> signupWorker());
+    }
+
+    private void setupTextWatchers() {
+        etName.addTextChangedListener(new SimpleTextWatcher(tilName));
+        etEmail.addTextChangedListener(new SimpleTextWatcher(tilEmail));
+        etPassword.addTextChangedListener(new SimpleTextWatcher(tilPassword));
+        etMobile.addTextChangedListener(new SimpleTextWatcher(tilMobile));
+        etAddress.addTextChangedListener(new SimpleTextWatcher(tilAddress));
+        etSkills.addTextChangedListener(new SimpleTextWatcher(tilSkills));
+    }
+
+    private void signupWorker() {
+        String name       = etName.getText().toString().trim();
+        String email      = etEmail.getText().toString().trim();
+        String password   = etPassword.getText().toString().trim();
+        String mobile     = etMobile.getText().toString().trim();
+        String address    = etAddress.getText().toString().trim();
+        String skills     = etSkills.getText().toString().trim();
+
+        // Validation
+        boolean isValid = true;
+
+        if (ValidationUtils.isEmpty(name)) {
+            tilName.setError("Name is required");
+            isValid = false;
+        }
+        if (!ValidationUtils.isValidEmail(email)) {
+            tilEmail.setError("Valid email is required");
+            isValid = false;
+        }
+        if (!ValidationUtils.isValidPassword(password)) {
+            tilPassword.setError("Password must be at least 6 characters");
+            isValid = false;
+        }
+        if (!ValidationUtils.isValidMobile(mobile)) {
+            tilMobile.setError("10-digit mobile number required");
+            isValid = false;
+        }
+        if (ValidationUtils.isEmpty(address)) {
+            tilAddress.setError("Address is required");
+            isValid = false;
+        }
+        if (ValidationUtils.isEmpty(skills)) {
+            tilSkills.setError("At least one skill is required");
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // Disable button to prevent double-tap
+        btnCreate.setEnabled(false);
+        btnCreate.setText("Creating Account...");
+
+        // Save to Firebase (setting missing fields to empty strings for backward compatibility)
+        Worker worker = new Worker(name, email, password, mobile, "", address, "", skills, "", skills);
+        workersRef.push().setValue(worker)
+                .addOnSuccessListener(unused -> {
+                    Toast.makeText(this, "Welcome to WorkNest, " + name + "!", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(workersignup.this, homepage.class);
+                    intent.putExtra("username", name);
+                    intent.putExtra("accountType", "worker");
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    btnCreate.setEnabled(true);
+                    btnCreate.setText("Complete Registration");
+                    Toast.makeText(this, "Registration failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
+    }
+
+    private static class SimpleTextWatcher implements TextWatcher {
+        private final TextInputLayout til;
+        public SimpleTextWatcher(TextInputLayout til) { this.til = til; }
+        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+            til.setError(null);
+        }
+        @Override public void afterTextChanged(Editable s) {}
     }
 }

@@ -30,6 +30,8 @@ public class FirebaseHelper {
 
                     User user = data.getValue(User.class);
                     if (user != null &&
+                            user.getName() != null &&
+                            user.getPassword() != null &&
                             user.getName().equals(username) &&
                             user.getPassword().equals(password)) {
 

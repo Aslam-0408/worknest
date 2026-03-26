@@ -7,14 +7,13 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -22,84 +21,103 @@ public class MainActivity extends AppCompatActivity {
     TextView createaccount;
     EditText etusername, etpassword;
 
-    public FirebaseHelper firebaseHelper;
-
-    // 🔹 Firebase reference
-    DatabaseReference databaseRef;
+    DatabaseReference workersRef;
+    DatabaseReference usersRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // 🔹 Views
-        login = findViewById(R.id.login);
+        login         = findViewById(R.id.login);
         createaccount = findViewById(R.id.createaccount);
-        etusername = findViewById(R.id.entername);
-        etpassword = findViewById(R.id.password);
+        etusername    = findViewById(R.id.entername);
+        etpassword    = findViewById(R.id.password);
 
-        firebaseHelper = new FirebaseHelper();
+        workersRef = FirebaseDatabase.getInstance().getReference("workers");
+        usersRef   = FirebaseDatabase.getInstance().getReference("users");
 
-        // 🔹 Initialize Firebase Realtime Database
-        databaseRef = FirebaseDatabase.getInstance().getReference("loginLogs");
+        // Create account → pick Worker or Recruiter
+        createaccount.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, popuppage2.class)));
 
-        // 🔹 Create account
-        createaccount.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, popuppage2.class));
-        });
-
-        // 🔹 Login
         login.setOnClickListener(v -> {
-            String emailOrUsername = etusername.getText().toString().trim();
+            String username = etusername.getText().toString().trim();
             String password = etpassword.getText().toString().trim();
 
-            if (emailOrUsername.isEmpty() || password.isEmpty()) {
+            if (username.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Please enter all fields", Toast.LENGTH_SHORT).show();
                 return;
             }
+            login.setEnabled(false);
+            login.setText("Logging in...");
+            checkLogin(username, password);
+        });
+    }
 
-            // 🔐 First check in workers
-            firebaseHelper.login(emailOrUsername, password, "worker", (success, msg) -> {
-                if (success) {
-
-                    // ✅ ADD DATA TO FIREBASE
-                    databaseRef.push().child("username").setValue(msg);
-                    databaseRef.child("lastLoginType").setValue("worker");
-
-                    goToHome(msg, "worker");
-
-                } else {
-                    // 🔐 If not worker → check user
-                    firebaseHelper.login(emailOrUsername, password, "user", (success2, msg2) -> {
-                        if (success2) {
-
-                            // ✅ ADD DATA TO FIREBASE
-                            databaseRef.push().child("username").setValue(msg2);
-                            databaseRef.child("lastLoginType").setValue("user");
-
-                            goToHome(msg2, "user");
-                        } else {
-                            Toast.makeText(this, "Invalid username or password", Toast.LENGTH_SHORT).show();
-                        }
-                    });
+    private void checkLogin(String username, String password) {
+        // First check workers
+        workersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                for (DataSnapshot data : snapshot.getChildren()) {
+                    String dbName = data.child("name").getValue(String.class);
+                    String dbPass = data.child("password").getValue(String.class);
+                    if (dbName != null && dbPass != null &&
+                            dbName.equalsIgnoreCase(username) && dbPass.equals(password)) {
+                        goToHome(dbName, "worker");
+                        return;
+                    }
                 }
-            });
+                // Then check users
+                checkUserLogin(username, password);
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                resetLoginButton();
+                Toast.makeText(MainActivity.this, "Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void checkUserLogin(String username, String password) {
+        usersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                for (DataSnapshot data : snapshot.getChildren()) {
+                    String dbName = data.child("name").getValue(String.class);
+                    String dbPass = data.child("password").getValue(String.class);
+                    if (dbName != null && dbPass != null &&
+                            dbName.equalsIgnoreCase(username) && dbPass.equals(password)) {
+                        goToHome(dbName, "user");
+                        return;
+                    }
+                }
+                resetLoginButton();
+                Toast.makeText(MainActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                resetLoginButton();
+                Toast.makeText(MainActivity.this, "Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
     private void goToHome(String username, String accountType) {
-        Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Welcome back, " + username + "!", Toast.LENGTH_SHORT).show();
         Intent intent = new Intent(MainActivity.this, homepage.class);
         intent.putExtra("username", username);
         intent.putExtra("accountType", accountType);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    private void resetLoginButton() {
+        login.setEnabled(true);
+        login.setText("Log in");
     }
 }

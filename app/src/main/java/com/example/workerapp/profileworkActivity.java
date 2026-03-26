@@ -35,14 +35,21 @@ public class profileworkActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Initialize Toolbar
+        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
         tvName = findViewById(R.id.tvName);
-        tvEmail = findViewById(R.id.tvEmail);
         tvMobile = findViewById(R.id.tvMobile);
+        tvSkills = findViewById(R.id.tvSkills);
         tvAddress = findViewById(R.id.tvAddress);
-        tvAge = findViewById(R.id.tvage);
-        tvEducation = findViewById(R.id.tvEducation);
-        tvSkills = findViewById(R.id.tvskills);
-        tvExperience = findViewById(R.id.tvexperience);
+
+        findViewById(R.id.btnLogout).setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(profileworkActivity.this, MainActivity.class);
+            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         // Firebase reference to "workers" node
         workersRef = FirebaseDatabase.getInstance().getReference("workers");
@@ -66,14 +73,10 @@ public class profileworkActivity extends AppCompatActivity {
                                 Worker worker = workerSnap.getValue(Worker.class);
 
                                 if (worker != null) {
-                                    tvName.setText("Name: " + worker.getName());
-                                    tvEmail.setText("Email: " + worker.getEmail());
-                                    tvMobile.setText("Mobile: " + worker.getMobile());
-                                    tvAddress.setText("Address: " + worker.getAddress());
-                                    tvAge.setText("Age: " + worker.getAge());
-                                    tvEducation.setText("Education: " + worker.getEducation());
-                                    tvSkills.setText("Skills: " + worker.getSkills());
-                                    tvExperience.setText("Experience: " + worker.getExperience());
+                                    tvName.setText(worker.getName());
+                                    tvMobile.setText(worker.getMobile());
+                                    tvSkills.setText(worker.getSkills());
+                                    tvAddress.setText(worker.getAddress());
                                 }
                                 break; // Only first match
                             }

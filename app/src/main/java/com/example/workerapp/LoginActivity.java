@@ -2,27 +2,33 @@ package com.example.workerapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.database.*;
 
 import java.util.HashMap;
 
 public class LoginActivity extends AppCompatActivity {
 
-    EditText etUsername, etPassword;
-    Button btnLogin;
-    TextView tvSignup;
+    private TextInputLayout tilUsername, tilPassword;
+    private EditText etUsername, etPassword;
+    private Button btnLogin;
+    private TextView tvSignup;
 
-    DatabaseReference usersRef;
-    DatabaseReference loginLogsRef;
+    private DatabaseReference usersRef;
+    private DatabaseReference loginLogsRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        tilUsername = findViewById(R.id.tilUsername);
+        tilPassword = findViewById(R.id.tilPassword);
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
@@ -36,20 +42,58 @@ public class LoginActivity extends AppCompatActivity {
 
         tvSignup.setOnClickListener(v ->
                 startActivity(new Intent(this, hiringsignup.class)));
+
+        // Real-time validation clearing
+        setupTextWatchers();
+    }
+
+    private void setupTextWatchers() {
+        etUsername.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                tilUsername.setError(null);
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        etPassword.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                tilPassword.setError(null);
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
     }
 
     private void loginUser() {
         String username = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Enter all fields", Toast.LENGTH_SHORT).show();
-            return;
+        // 🔹 VALIDATION
+        boolean isValid = true;
+        if (ValidationUtils.isEmpty(username)) {
+            tilUsername.setError("Username is required");
+            isValid = false;
         }
+        if (ValidationUtils.isEmpty(password)) {
+            tilPassword.setError("Password is required");
+            isValid = false;
+        } else if (!ValidationUtils.isValidPassword(password)) {
+            tilPassword.setError("Password must be at least 6 characters");
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // Progress indicator could be added here
+        btnLogin.setEnabled(false);
+        btnLogin.setText("Logging in...");
 
         usersRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Login");
 
                 for (DataSnapshot data : snapshot.getChildren()) {
 
@@ -57,14 +101,11 @@ public class LoginActivity extends AppCompatActivity {
                     String dbPassword = data.child("password").getValue(String.class);
 
                     if (dbName != null && dbPassword != null &&
-                            dbName.equals(username) &&
+                            dbName.equalsIgnoreCase(username) &&
                             dbPassword.equals(password)) {
 
                         // ✅ LOGIN SUCCESS
-
-                        // 🔹 Save login info to database
                         DatabaseReference logRef = loginLogsRef.push();
-
                         HashMap<String, Object> logData = new HashMap<>();
                         logData.put("username", dbName);
                         logData.put("type", "user");
@@ -72,8 +113,7 @@ public class LoginActivity extends AppCompatActivity {
 
                         logRef.setValue(logData);
 
-                        Toast.makeText(LoginActivity.this,
-                                "Login Successful", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
 
                         Intent intent = new Intent(LoginActivity.this, homepage.class);
                         intent.putExtra("username", dbName);
@@ -84,15 +124,14 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 }
 
-                Toast.makeText(LoginActivity.this,
-                        "Invalid username or password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onCancelled(DatabaseError error) {
-                Toast.makeText(LoginActivity.this,
-                        "Database error: " + error.getMessage(),
-                        Toast.LENGTH_SHORT).show();
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Login");
+                Toast.makeText(LoginActivity.this, "Database error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }

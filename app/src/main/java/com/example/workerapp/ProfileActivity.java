@@ -35,10 +35,21 @@ public class ProfileActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Initialize Toolbar
+        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
         tvName = findViewById(R.id.tvName);
         tvEmail = findViewById(R.id.tvEmail);
         tvMobile = findViewById(R.id.tvMobile);
         tvAddress = findViewById(R.id.tvAddress);
+
+        findViewById(R.id.btnLogout).setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(ProfileActivity.this, MainActivity.class);
+            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         // Firebase reference to "users" node
         usersRef = FirebaseDatabase.getInstance().getReference("users");
