@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "944185653486",
+    "firebase_url": "https://worknest-11fc4-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "worknest-11fc4",
+    "storage_bucket": "worknest-11fc4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:944185653486:android:ec43374c686bb03f451bff",
+        "android_client_info": {
+          "package_name": "com.example.workerapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1vSYc44yYudHG4u3ZudCoxfkAz2pQOsM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <!-- App Icon -->
+        <ImageView
+            android:id="@+id/appIcon"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="161dp"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/darker_gray"
+            android:src="@drawable/applogo" />
+
+        <!-- App Name -->
+
+        <!-- Person 1 -->
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_marginTop="80dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Name: Sanika Dabade "
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_alignParentTop="true" />
+
+        <TextView
+            android:id="@+id/appName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/appIcon"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="30dp"
+            android:layout_toEndOf="@id/appIcon"
+            android:text="WorkNest"
+            android:textSize="20dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvMobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobile: 9876834222 "
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvName" />
+
+        <TextView
+            android:id="@+id/tvEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: sanika123@gmail.com"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvMobile" />
+
+        <TextView
+            android:id="@+id/tvage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Age: 30"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvEmail" />
+
+        <TextView
+            android:id="@+id/tvAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Address: Solapur"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvage" />
+
+        <TextView
+            android:id="@+id/tvEducation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Education: 12th pass"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvAddress" />
+
+        <TextView
+            android:id="@+id/tvskills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Skills: Farming"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvEducation" />
+
+        <TextView
+            android:id="@+id/tvexperience"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Experience: 10 years"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/tvskills" />
+
+        <View
+            android:id="@+id/left_line"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="20dp"
+            android:background="@android:color/darker_gray"
+            android:layout_below="@id/tvexperience"/>
+
+        <!-- Person 2 -->
+        <TextView
+            android:id="@+id/txtPersonName"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Name: Hridhima Gadekar"
+            android:layout_below="@id/left_line"
+            android:textSize="15dp"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/txtPersonMobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobile: 8954236788"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonName" />
+
+        <TextView
+            android:id="@+id/txtPersonEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: gadekar321@gmail.com"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonMobile" />
+
+        <TextView
+            android:id="@+id/txtPersonAge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Age: 25"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonEmail" />
+
+        <TextView
+            android:id="@+id/txtPersonAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Address: Pune"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonAge" />
+
+        <TextView
+            android:id="@+id/txtPersonEducation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Education: BSc Agri"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonAddress" />
+
+        <TextView
+            android:id="@+id/txtPersonSkills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Skills: Harvesting"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonEducation" />
+
+        <TextView
+            android:id="@+id/txtPersonExperience"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Experience: 4 years"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPersonSkills" />
+
+        <View
+            android:id="@+id/lineperson2"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:background="@android:color/darker_gray"
+            android:layout_below="@id/txtPersonExperience"/>
+
+        <!-- Person 3 -->
+        <TextView
+            android:id="@+id/txtPerson3Name"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Name: Rahul Patil"
+            android:layout_below="@id/lineperson2"
+            android:textSize="15dp"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/txtPerson3Mobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobile: 9876543210"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Name" />
+
+        <TextView
+            android:id="@+id/txtPerson3Email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: rahulpatil@gmail.com"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Mobile" />
+
+        <TextView
+            android:id="@+id/txtPerson3Age"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Age: 28"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Email" />
+
+        <TextView
+            android:id="@+id/txtPerson3Address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Address: Nagpur"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Age" />
+
+        <TextView
+            android:id="@+id/txtPerson3Education"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Education: Diploma in Agriculture"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Address" />
+
+        <TextView
+            android:id="@+id/txtPerson3Skills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Skills: Irrigation, Soil Testing"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Education" />
+
+        <TextView
+            android:id="@+id/txtPerson3Experience"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Experience: 6 years"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson3Skills" />
+
+        <View
+            android:id="@+id/lineperson3"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:background="@android:color/darker_gray"
+            android:layout_below="@id/txtPerson3Experience"/>
+
+        <!-- Person 4 -->
+        <TextView
+            android:id="@+id/txtPerson4Name"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Name: Priya Shinde"
+            android:layout_below="@id/lineperson3"
+            android:textSize="15dp"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/txtPerson4Mobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobile: 9123456789"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Name" />
+
+        <TextView
+            android:id="@+id/txtPerson4Email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: priyashinde@gmail.com"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Mobile" />
+
+        <TextView
+            android:id="@+id/txtPerson4Age"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Age: 27"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Email" />
+
+        <TextView
+            android:id="@+id/txtPerson4Address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Address: Nashik"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Age" />
+
+        <TextView
+            android:id="@+id/txtPerson4Education"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Education: MSc Agriculture"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Address" />
+
+        <TextView
+            android:id="@+id/txtPerson4Skills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Skills: Organic Farming, Crop Management"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Education" />
+
+        <TextView
+            android:id="@+id/txtPerson4Experience"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Experience: 5 years"
+            android:textSize="15dp"
+            android:padding="8dp"
+            android:layout_below="@id/txtPerson4Skills" />
+
+    </RelativeLayout>
+</ScrollView>

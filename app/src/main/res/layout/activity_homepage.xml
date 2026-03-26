@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:id="@+id/main"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="30dp"
+        android:src="@drawable/applogo"
+        android:id="@+id/scrollimg"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome To WorkNest"
+        android:textSize="20dp"
+        android:id="@+id/welcome"
+        android:layout_below="@+id/scrollimg"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="20dp"/>
+
+    <!-- Content Box with Text and Image -->
+    <RelativeLayout
+        android:id="@+id/contentBox"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_below="@id/welcome"
+        android:layout_marginTop="24dp"
+        android:padding="10dp">
+
+        <!-- agriculture -->
+        <LinearLayout
+            android:id="@+id/agri"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_alignParentStart="true"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:id="@+id/agr1"
+                android:layout_height="48dp"
+                android:src="@drawable/img_5" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Agriculture"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- electricion -->
+        <LinearLayout
+            android:id="@+id/electrician"
+            android:layout_width="80dp"
+
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/agri"
+            android:layout_marginStart="12dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="50dp"
+                android:id="@+id/ele"
+                android:src="@drawable/img_6" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Electrician"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- painter -->
+        <LinearLayout
+            android:id="@+id/painter"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/electrician"
+            android:layout_marginStart="12dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="48dp"
+                android:id="@+id/paint"
+                android:src="@drawable/img_7" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Painter"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- plumber -->
+        <LinearLayout
+            android:id="@+id/plumber"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/painter"
+            android:layout_marginStart="12dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:id="@+id/plum"
+                android:layout_height="48dp"
+                android:src="@drawable/img_8" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Plumber"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Row 2 Start: mehandi -->
+        <LinearLayout
+            android:id="@+id/mehandi"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginRight="10dp"
+            android:layout_below="@id/agri"
+            android:layout_alignStart="@id/agri"
+            android:layout_marginTop="40dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:id="@+id/artist"
+                android:layout_height="48dp"
+                android:src="@drawable/img_9" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mehandi Artist"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- housemaid-->
+        <LinearLayout
+            android:id="@+id/housemaid"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginLeft="15dp"
+           android:layout_below="@id/plumber"
+            android:layout_toEndOf="@id/security"
+
+            android:layout_marginTop="40dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/domestichelper"
+                android:src="@drawable/img_10" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:id="@+id/maid2"
+                android:layout_height="wrap_content"
+                android:text="Maid"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- event manager-->
+        <LinearLayout
+            android:id="@+id/manager"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/agri"
+            android:layout_toEndOf="@id/mehandi"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="40dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:id="@+id/eventmanage"
+                android:layout_height="48dp"
+                android:src="@drawable/img_11" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Event manager"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Security -->
+        <LinearLayout
+            android:id="@+id/security"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/plumber"
+            android:layout_toEndOf="@id/manager"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="40dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/gaurd"
+                android:src="@drawable/img_12" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Security Guard"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+
+        <!-- Cook -->
+        <LinearLayout
+            android:id="@+id/cook"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/manager"
+            android:layout_toEndOf="@id/sweeper"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/hotelCook"
+                android:src="@drawable/img_13" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/cook1"
+                android:text="Cook"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Pest Control -->
+        <LinearLayout
+            android:id="@+id/pestControl"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/security"
+            android:layout_toEndOf="@id/cook"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/insectkiller"
+                android:src="@drawable/img_16" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/pest"
+                android:text="Pest Control"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Gardener -->
+        <LinearLayout
+            android:id="@+id/gardener"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/housemaid"
+            android:layout_toEndOf="@id/pestControl"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/gardencare"
+                android:src="@drawable/img_17" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gardener"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Sweeper -->
+        <LinearLayout
+            android:id="@+id/sweeper"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/mehandi"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            >
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:id="@+id/Sweepername"
+                android:src="@drawable/img_14" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Sweeper"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+
+        <!-- Continue similarly for Travel, Deals, Home, etc. -->
+
+    </RelativeLayout>
+
+    <!-- Bottom Navigation Bar -->
+    <RelativeLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/white">
+
+        <!-- Home Tab -->
+        <LinearLayout
+            android:id="@+id/homeTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="10dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/img" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="home tab"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Search Bar -->
+        <LinearLayout
+            android:id="@+id/searchTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_toEndOf="@id/homeTab"
+            android:layout_marginStart="40dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:id="@+id/searchbtn"
+                android:src="@drawable/img_1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="search bar"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- History -->
+        <LinearLayout
+            android:id="@+id/historyTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_toEndOf="@id/searchTab"
+            android:layout_marginStart="40dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/img_2" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="history"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Profile -->
+        <LinearLayout
+            android:id="@+id/profileTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_toEndOf="@id/notificationTab"
+            android:layout_marginStart="40dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:id="@+id/profile"
+                android:src="@drawable/img_3" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="profile"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Notification -->
+        <LinearLayout
+            android:id="@+id/notificationTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_toEndOf="@id/historyTab"
+            android:layout_marginStart="40dp">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/img_4" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="notify"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,484 @@
+<html>
+<head>
+<title>activity_homepage.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_homepage.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;RelativeLayout </span><span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:id</span><span class="s2">=&quot;@+id/main&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- App Icon --&gt;</span>
+    <span class="s0">&lt;ImageView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/appIcon&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;60dp&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;60dp&quot;</span>
+        <span class="s1">android:src</span><span class="s2">=&quot;@drawable/applogo&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;@android:color/darker_gray&quot;</span>
+        <span class="s1">android:layout_alignParentStart</span><span class="s2">=&quot;true&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot; </span><span class="s0">/&gt;</span>
+
+    <span class="s4">&lt;!-- App Name --&gt;</span>
+    <span class="s0">&lt;TextView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/appName&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:text</span><span class="s2">=&quot;WorkNest&quot;</span>
+        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+        <span class="s1">android:textSize</span><span class="s2">=&quot;20dp&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span>
+        <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/appIcon&quot;</span>
+        <span class="s1">android:layout_alignTop</span><span class="s2">=&quot;@id/appIcon&quot;</span>
+        <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot; </span><span class="s0">/&gt;</span>
+
+
+    <span class="s0">&lt;ImageView</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;200dp&quot;</span>
+        <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/appName&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;60dp&quot;</span>
+        <span class="s1">android:src</span><span class="s2">=&quot;@mipmap/ic_launcher&quot;</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/scrollimg&quot;</span>
+        <span class="s0">/&gt;</span>
+
+    <span class="s4">&lt;!-- Content Box with Text and Image --&gt;</span>
+    <span class="s0">&lt;RelativeLayout</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/contentBox&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;300dp&quot;</span>
+        <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/scrollimg&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;24dp&quot;</span>
+        <span class="s1">android:padding</span><span class="s2">=&quot;10dp&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s4">&lt;!-- agriculture --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/agri&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_alignParentStart</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_5&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Agriculture&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- electricion --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/electrician&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/agri&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;50dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_6&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Electrician&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- painter --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/painter&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/electrician&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;50dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_7&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Painter&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- plumber --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/plumber&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/painter&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_8&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Plumber&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Row 2 Start: mehandi --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/mehandi&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_marginRight</span><span class="s2">=&quot;10dp&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/agri&quot;</span>
+            <span class="s1">android:layout_alignStart</span><span class="s2">=&quot;@id/agri&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;40dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;50dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_9&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Mehandi Artist&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- housemaid--&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/housemaid&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_marginLeft</span><span class="s2">=&quot;15dp&quot;</span>
+           <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/plumber&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/security&quot;</span>
+
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;40dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_10&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Housemaid&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- event manager--&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/manager&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/agri&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/mehandi&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_11&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Event Manager&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Security --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/security&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/plumber&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/manager&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;40dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_12&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Security Guard&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+
+        <span class="s4">&lt;!-- Cook --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/cook&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/manager&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/sweeper&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_13&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Cook&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Pest Control --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/pestControl&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/security&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/cook&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_16&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Pest Control&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Gardener --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/gardener&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/housemaid&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/pestControl&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_17&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Gardener&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Sweeper --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/sweeper&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;80dp&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/mehandi&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;15dp&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_14&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Sweeper&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+
+        <span class="s4">&lt;!-- Continue similarly for Travel, Deals, Home, etc. --&gt;</span>
+
+    <span class="s0">&lt;/RelativeLayout&gt;</span>
+
+    <span class="s4">&lt;!-- Bottom Navigation Bar --&gt;</span>
+    <span class="s0">&lt;RelativeLayout</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/bottomNav&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;60dp&quot;</span>
+        <span class="s1">android:layout_alignParentBottom</span><span class="s2">=&quot;true&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;@android:color/white&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s4">&lt;!-- Home Tab --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/homeTab&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:layout_alignParentStart</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;10dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;home tab&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;10sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Search Bar --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/searchTab&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/homeTab&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;40dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/searchbtn&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_1&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;search bar&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;10sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- History --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/historyTab&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/searchTab&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;40dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_2&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;history&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;10sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Profile --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/profileTab&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/notificationTab&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;40dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/profile&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_3&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;profile&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;10sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s4">&lt;!-- Notification --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/notificationTab&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/historyTab&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;40dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;40dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;40dp&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/img_4&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;notify&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;10sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+    <span class="s0">&lt;/RelativeLayout&gt;</span>
+
+<span class="s0">&lt;/RelativeLayout&gt;</span></pre>
+</body>
+</html>

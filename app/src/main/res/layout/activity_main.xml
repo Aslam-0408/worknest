@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+
+    <ImageView
+        android:layout_width="250dp"
+        android:layout_height="150dp"
+        android:src="@drawable/applogo"
+        android:id="@+id/img1"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to WorkNest"
+        android:layout_below="@id/img1"
+        android:textSize="20dp"
+        android:id="@+id/title"
+        android:layout_marginTop="15dp"
+        android:textAlignment="center"
+        android:layout_centerHorizontal="true"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/img1"
+        android:hint="Enter username or Moblie number"
+        android:layout_marginTop="60dp"
+        android:textSize="20dp"
+        android:id="@+id/entername"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:layout_below="@+id/entername"
+        android:layout_marginTop="30dp"
+        android:id="@+id/password"
+        />
+
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/password"
+        android:layout_marginTop="20dp"
+        android:text="Log in"
+        android:textSize="20dp"
+        android:id="@+id/login"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="              Craete Account"
+        android:layout_below="@+id/login"
+        android:layout_centerHorizontal="true"
+        android:id="@+id/createaccount"
+        android:layout_marginTop="30dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="    Don't have account ?"
+        android:layout_below="@+id/login"
+        android:layout_marginTop="30dp"
+        android:id="@+id/donthaveaccount"/>
+
+
+
+
+</RelativeLayout>

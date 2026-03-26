@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SearchActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Search box -->
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Search worker by name or mobile"
+                android:padding="10dp"
+                android:background="@android:drawable/edit_text"
+                android:inputType="text"/>
+
+            <!-- Search button -->
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Search"
+                android:layout_below="@id/etSearch"
+                android:layout_marginTop="10dp"/>
+
+            <!-- Results -->
+            <ListView
+                android:id="@+id/lvResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/btnSearch"
+                android:layout_marginTop="10dp"
+                android:divider="@android:color/darker_gray"
+                android:dividerHeight="1dp"/>
+        </RelativeLayout>
+    </ScrollView>
+
+</RelativeLayout>
